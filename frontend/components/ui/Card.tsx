@@ -1,0 +1,17 @@
+import { ReactNode } from 'react';
+import { cn } from '@/utils/cn';
+
+interface CardProps {
+  children: ReactNode;
+  className?: string;
+  title?: string;
+}
+
+export default function Card({ children, className, title }: CardProps) {
+  return (
+    <div className={cn('bg-white rounded-lg shadow-sm border border-gray-200 p-6', className)}>
+      {title && <h3 className="text-lg font-semibold text-gray-900 mb-4">{title}</h3>}
+      {children}
+    </div>
+  );
+}
